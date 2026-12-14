@@ -624,28 +624,68 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
 .dcal,.dside{background:var(--hanji);border:1px solid var(--line);border-radius:calc(var(--u)*14);padding:calc(var(--u)*16)}
 .dcal-head{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8)}
 .dcal-right{display:flex;align-items:center;gap:calc(var(--u)*8)}
-.dcal-title{margin:0;flex:1;text-align:center;font-size:calc(var(--u)*22);font-weight:700;color:var(--ink)}
-.dcal-btn{min-width:40px;min-height:40px;padding:0 calc(var(--u)*10);border:1px solid var(--line);border-radius:calc(var(--u)*8);background:var(--paper);color:var(--ink);font:inherit;font-size:calc(var(--u)*18);line-height:1;cursor:pointer}
-.dcal-btn.today{font-size:calc(var(--u)*14)}
+.dcal-title{margin:0;flex:1;text-align:center;font-size:max(20px,calc(var(--u)*26));font-weight:700;color:var(--ink)}
+.dcal-btn{min-width:44px;min-height:44px;padding:0 calc(var(--u)*12);border:1px solid var(--line);border-radius:calc(var(--u)*8);background:var(--paper);color:var(--ink);font:inherit;font-size:max(18px,calc(var(--u)*22));line-height:1;cursor:pointer}
+.dcal-btn.today{font-size:max(15px,calc(var(--u)*17))}
 .dcal-btn:disabled{opacity:.35;cursor:default}
 .dcal-btn:focus-visible,.dcal-day:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
 .dcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:calc(var(--u)*14);border-top:1px solid var(--line)}
-.dcal-wk{padding:calc(var(--u)*10) 0;text-align:center;font-size:calc(var(--u)*13);color:var(--ink-2);border-bottom:1px solid var(--line)}
+.dcal-wk{padding:calc(var(--u)*12) 0;text-align:center;font-size:max(14px,calc(var(--u)*16));font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--line)}
 .dcal-wk.is-sun,.dcal-day.is-sun .dcal-num{color:#b5473a}
 .dcal-wk.is-sat,.dcal-day.is-sat .dcal-num{color:#3d5a80}
 .dcal-blank{background:transparent;border-bottom:1px solid var(--line)}
-.dcal-day{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*4);min-width:0;min-height:calc(var(--u)*72);padding:calc(var(--u)*6) calc(var(--u)*4);border:0;border-bottom:1px solid var(--line);border-left:1px solid transparent;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dcal-day{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*5);min-width:0;min-height:max(84px,calc(var(--u)*100));padding:calc(var(--u)*8) calc(var(--u)*5);border:0;border-bottom:1px solid var(--line);border-left:1px solid transparent;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .dcal-day.is-sel{background:#f1e8cf}
-.dcal-num{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;font-size:calc(var(--u)*15);font-weight:700}
+.dcal-num{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;width:max(32px,calc(var(--u)*38));height:max(32px,calc(var(--u)*38));border-radius:50%;font-size:max(17px,calc(var(--u)*20));font-weight:700}
 .dcal-day.is-today .dcal-num{background:var(--gold);color:#fff}
-.dcal-pill{display:block;padding:calc(var(--u)*3) calc(var(--u)*6);border-radius:calc(var(--u)*6);background:#efe5cc;color:#4d3f1c;font-size:calc(var(--u)*11);font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dside-label{margin:0;font-size:calc(var(--u)*15);font-weight:700;color:var(--gold-deep)}
-.dside-date{margin:calc(var(--u)*10) 0 0;font-size:calc(var(--u)*30);font-weight:800;color:var(--ink);line-height:1.2}
+.dcal-pill{display:flex;align-items:flex-start;gap:calc(var(--u)*5);padding:calc(var(--u)*4) calc(var(--u)*6);border-radius:calc(var(--u)*6);background:#efe5cc;border:1px solid #d8c394;color:#4d3f1c;min-width:0}
+.dcal-pill .lotus{flex:none;width:max(16px,calc(var(--u)*18))}
+.dcal-pill.is-main{background:var(--gold);border-color:var(--gold-deep);color:#fff}
+.dcal-pill.is-main .lotus{filter:brightness(0) invert(1)}
+.dcal-day.has-main{box-shadow:inset 0 0 0 2px var(--gold)}
+.dcal-pill-t{min-width:0;font-size:max(13px,calc(var(--u)*14));font-weight:700;line-height:1.35;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.dside-label{margin:0;font-size:max(16px,calc(var(--u)*18));font-weight:700;color:var(--gold-deep)}
+.dside-date{margin:calc(var(--u)*10) 0 0;font-size:max(28px,calc(var(--u)*36));font-weight:800;color:var(--ink);line-height:1.2}
 .dside-rule{border:0;border-top:1px solid var(--line);margin:calc(var(--u)*16) 0}
-.dside-ev h4{margin:0 0 calc(var(--u)*8);font-size:calc(var(--u)*20);color:var(--ink)}
-.dside-ev p,.dside-none{margin:0 0 calc(var(--u)*8);color:var(--ink-2);line-height:1.8}
+.dside-ev h4{margin:0 0 calc(var(--u)*10);font-size:max(22px,calc(var(--u)*26));color:var(--ink);display:flex;align-items:center;gap:calc(var(--u)*10)}
+.dside-ev h4 .lotus{width:max(24px,calc(var(--u)*28));flex:none}
+.dside-ev p,.dside-none{margin:0 0 calc(var(--u)*10);color:var(--ink-2);font-size:max(16px,calc(var(--u)*18));line-height:1.8}
 .dside-none{color:var(--ink-3)}
 @media (max-width:760px){.dharma-cal{grid-template-columns:minmax(0,1fr)}}
+.dharma-cal{grid-template-columns:minmax(0,1fr)}
+.dcal-grid{gap:calc(var(--u)*6);margin-top:calc(var(--u)*12)}
+.dcal-wk{border-bottom:0}
+.dcal-blank{border:0}
+.dcal-day{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*5);border:1px solid var(--line);border-radius:calc(var(--u)*12);background:var(--paper);min-height:max(88px,calc(var(--u)*104));padding:calc(var(--u)*8) calc(var(--u)*6);transition:transform .2s ease,box-shadow .2s ease;cursor:default}
+.dcal-day:disabled{opacity:1}
+.dcal-day.has-ev{cursor:pointer;border-color:#d9c596;background:linear-gradient(170deg,#fffdf6 0%,#f5e9cb 100%)}
+.dcal-day.has-ev:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(139,113,56,.18)}
+.dcal-day.has-main{border-color:var(--gold-deep);background:linear-gradient(160deg,#b8924a 0%,#8b7138 100%);box-shadow:0 6px 14px rgba(139,113,56,.28)}
+.dcal-day.has-main .dcal-num,.dcal-day.has-main.is-sun .dcal-num,.dcal-day.has-main.is-sat .dcal-num{color:#fff}
+.dcal-day.has-main.is-today .dcal-num{background:#fff;color:var(--gold-deep)}
+.dcal-day.is-today:not(.has-main) .dcal-num{background:var(--gold);color:#fff}
+.dcal-day.has-main .dcal-pill{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45);color:#fff}
+.dcal-mark{position:absolute;top:calc(var(--u)*8);right:calc(var(--u)*8);width:max(16px,calc(var(--u)*20))}
+.dcal-day.has-main .dcal-mark{filter:brightness(0) invert(1)}
+.dcal-pill{display:block;padding:calc(var(--u)*4) calc(var(--u)*6);text-align:left}
+.dcal-num{align-self:flex-start}
+.dcal-day .dcal-pill{white-space:normal;font-size:max(12px,calc(var(--u)*13));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dcal-day.has-main .dcal-num{background:transparent}
+.ddet-top{display:flex;align-items:center;justify-content:flex-start}
+.ddet-back{padding:0 calc(var(--u)*14);font-size:max(16px,calc(var(--u)*17))}
+.ddet-dday{margin:calc(var(--u)*22) 0 0;font-size:max(15px,calc(var(--u)*17));font-weight:700;color:var(--gold-deep)}
+.ddet-date{margin:calc(var(--u)*6) 0 0;font-size:max(30px,calc(var(--u)*44));font-weight:800;color:var(--ink);line-height:1.2}
+.ddet-card{position:relative;margin-top:calc(var(--u)*22);padding:calc(var(--u)*30) calc(var(--u)*26);border-radius:calc(var(--u)*20);background:linear-gradient(170deg,#fffdf6 0%,#f5e9cb 100%);border:1px solid #d9c596;text-align:center;color:var(--ink)}
+.ddet-card.is-main{background:linear-gradient(160deg,#b8924a 0%,#8b7138 100%);border-color:var(--gold-deep);color:#fff;box-shadow:0 10px 24px rgba(139,113,56,.3)}
+.ddet-lotus{display:block;width:max(64px,calc(var(--u)*76));margin:0 auto calc(var(--u)*12)}
+.ddet-card.is-main .ddet-lotus{filter:brightness(0) invert(1)}
+.ddet-badge{display:inline-block;padding:calc(var(--u)*5) calc(var(--u)*14);border-radius:999px;background:rgba(139,113,56,.14);color:var(--gold-deep);font-size:max(14px,calc(var(--u)*15));font-weight:700;margin-bottom:calc(var(--u)*12)}
+.ddet-card.is-main .ddet-badge{background:rgba(255,255,255,.22);color:#fff}
+.ddet-title{margin:0 0 calc(var(--u)*18);font-size:max(26px,calc(var(--u)*34));font-weight:800;line-height:1.3;color:inherit}
+.ddet-body{max-width:34em;margin:0 auto;text-align:left}
+.ddet-body p{margin:0 0 calc(var(--u)*14);font-size:max(17px,calc(var(--u)*20));line-height:1.9;color:var(--ink-2)}
+.ddet-card.is-main .ddet-body p{color:#fff}
+.ddet-none{font-size:max(17px,calc(var(--u)*19));color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -1375,8 +1415,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
       </div>
       <!-- ▼ 법회 일정: 이번 달부터 3개월, 달 넘김 버튼 -->
       <div class="dharma-cal">
-        <div class="dcal" id="cal"></div>
-        <aside class="dside" id="dharmaDetail" aria-live="polite"></aside>
+        <div class="dcal" id="cal" aria-live="polite"></div>
       </div>
       <script>
       (function () {
@@ -1387,62 +1426,68 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
         function pad(n) { return (n < 10 ? '0' : '') + n; }
         function key(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
         var TODAY = key(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
-        var BASE = NOW.getFullYear() * 12 + NOW.getMonth();   // 이번 달 (3개월 범위의 시작)
-        var page = 0;                                         // 0 이번 달, 1 다음 달, 2 그다음 달
-        var sel = TODAY;                                      // 선택한 날짜
+        var BASE = NOW.getFullYear() * 12 + NOW.getMonth();
+        var page = 0;            // 0 이번 달, 1 다음 달, 2 그다음 달
+        var view = 'cal';        // 'cal' 달력 · 'day' 날짜별 내용
+        var sel = TODAY;
         var root = document.getElementById('cal');
-        var side = document.getElementById('dharmaDetail');
 
         function eventsOn(k) { return EVENTS.filter(function (e) { return e.d === k; }); }
+        function parts(k) { var p = k.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
         function labelOf(k) {
-          var p = k.split('-');
-          var m = parseInt(p[1], 10), d = parseInt(p[2], 10);
-          var dow = new Date(parseInt(p[0], 10), m - 1, d).getDay();
-          return m + '월 ' + d + '일 (' + WEEK[dow] + ')';
+          var p = parts(k);
+          return (p.m + 1) + '월 ' + p.d + '일 (' + WEEK[new Date(p.y, p.m, p.d).getDay()] + ')';
+        }
+        function dday(k) {
+          var p = parts(k), t = parts(TODAY);
+          return Math.round((new Date(p.y, p.m, p.d) - new Date(t.y, t.m, t.d)) / 86400000);
         }
         function pickInitial() {
           var nx = null;
           EVENTS.forEach(function (e) { if (!nx && e.d >= TODAY) nx = e.d; });
-          sel = nx || TODAY;
-          var p = sel.split('-');
-          var diff = (parseInt(p[0], 10) * 12 + parseInt(p[1], 10) - 1) - BASE;
-          page = (diff >= 0 && diff <= 2) ? diff : 0;
+          if (nx) {
+            var p = parts(nx);
+            var diff = (p.y * 12 + p.m) - BASE;
+            page = (diff >= 0 && diff <= 2) ? diff : 0;
+          }
+        }
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text !== undefined) n.textContent = text;
+          return n;
         }
 
-        function renderSide() {
-          side.textContent = '';
-          var label = document.createElement('p');
-          label.className = 'dside-label';
-          label.textContent = '선택한 일정';
-          var date = document.createElement('p');
-          date.className = 'dside-date';
-          date.textContent = labelOf(sel);
-          side.appendChild(label);
-          side.appendChild(date);
-          var hr = document.createElement('hr');
-          hr.className = 'dside-rule';
-          side.appendChild(hr);
-          var list = eventsOn(sel);
-          if (!list.length) {
-            var none = document.createElement('p');
-            none.className = 'dside-none';
-            none.textContent = EVENTS.length ? '이 날에는 예정된 법회가 없습니다.' : '법회 일정을 불러오는 중입니다.';
-            side.appendChild(none);
-            return;
-          }
-          list.forEach(function (ev) {
-            var wrap = document.createElement('div');
-            wrap.className = 'dside-ev';
-            var h = document.createElement('h4');
-            h.textContent = ev.t;
-            wrap.appendChild(h);
-            ev.b.forEach(function (line) {
-              var q = document.createElement('p');
-              q.textContent = line;
-              wrap.appendChild(q);
-            });
-            side.appendChild(wrap);
+        function openDay(k) { sel = k; view = 'day'; renderAll(); window.scrollTo(0, 0); }
+        function backToCal() { view = 'cal'; renderAll(); window.scrollTo(0, 0); }
+
+        function renderDay() {
+          root.textContent = '';
+          var top = el('div', 'ddet-top');
+          var back = el('button', 'dcal-btn ddet-back', '‹ 달력으로');
+          back.type = 'button';
+          back.addEventListener('click', backToCal);
+          top.appendChild(back);
+          root.appendChild(top);
+
+          var dd = dday(sel);
+          var dtext = dd === 0 ? '오늘' : (dd > 0 ? 'D-' + dd : '지난 법회');
+          root.appendChild(el('p', 'ddet-dday', dtext));
+          root.appendChild(el('h2', 'ddet-date', labelOf(sel)));
+
+          eventsOn(sel).forEach(function (ev) {
+            var card = el('article', 'ddet-card' + (ev.m ? ' is-main' : ''));
+            var mark = el('span', 'lotus is-s ddet-lotus');
+            mark.setAttribute('aria-hidden', 'true');
+            card.appendChild(mark);
+            if (ev.m) card.appendChild(el('span', 'ddet-badge', '중요 법회'));
+            card.appendChild(el('h3', 'ddet-title', ev.t));
+            var body = el('div', 'ddet-body');
+            ev.b.forEach(function (line) { body.appendChild(el('p', '', line)); });
+            card.appendChild(body);
+            root.appendChild(card);
           });
+          root.focus && back.focus({ preventScroll: true });
         }
 
         function renderCal() {
@@ -1451,36 +1496,22 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
           var yy = first.getFullYear(), mo = first.getMonth();
           root.textContent = '';
 
-          var head = document.createElement('div');
-          head.className = 'dcal-head';
-          var prev = document.createElement('button');
+          var head = el('div', 'dcal-head');
+          var prev = el('button', 'dcal-btn', '‹');
           prev.type = 'button';
-          prev.className = 'dcal-btn';
           prev.setAttribute('aria-label', '이전 달');
-          prev.textContent = '‹';
           prev.disabled = page === 0;
           prev.addEventListener('click', function () { page--; renderAll(); });
-          var title = document.createElement('h3');
-          title.className = 'dcal-title';
-          title.textContent = yy + '년 ' + (mo + 1) + '월';
-          var right = document.createElement('div');
-          right.className = 'dcal-right';
-          var next = document.createElement('button');
+          var title = el('h3', 'dcal-title', yy + '년 ' + (mo + 1) + '월');
+          var right = el('div', 'dcal-right');
+          var next = el('button', 'dcal-btn', '›');
           next.type = 'button';
-          next.className = 'dcal-btn';
           next.setAttribute('aria-label', '다음 달');
-          next.textContent = '›';
           next.disabled = page === 2;
           next.addEventListener('click', function () { page++; renderAll(); });
-          var today = document.createElement('button');
+          var today = el('button', 'dcal-btn today', '오늘');
           today.type = 'button';
-          today.className = 'dcal-btn today';
-          today.textContent = '오늘';
-          today.addEventListener('click', function () {
-            page = 0;
-            sel = TODAY;
-            renderAll();
-          });
+          today.addEventListener('click', function () { page = 0; renderAll(); });
           head.appendChild(prev);
           head.appendChild(title);
           right.appendChild(next);
@@ -1488,71 +1519,56 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
           head.appendChild(right);
           root.appendChild(head);
 
-          var grid = document.createElement('div');
-          grid.className = 'dcal-grid';
+          var grid = el('div', 'dcal-grid');
           WEEK.forEach(function (w, i) {
-            var c = document.createElement('div');
-            c.className = 'dcal-wk' + (i === 0 ? ' is-sun' : (i === 6 ? ' is-sat' : ''));
-            c.textContent = w;
-            grid.appendChild(c);
+            grid.appendChild(el('div', 'dcal-wk' + (i === 0 ? ' is-sun' : (i === 6 ? ' is-sat' : '')), w));
           });
-          for (var b = 0; b < first.getDay(); b++) {
-            var blank = document.createElement('div');
-            blank.className = 'dcal-blank';
-            grid.appendChild(blank);
-          }
+          for (var b = 0; b < first.getDay(); b++) grid.appendChild(el('div', 'dcal-blank'));
+
           var days = new Date(yy, mo + 1, 0).getDate();
           for (var d = 1; d <= days; d++) {
             (function (dd) {
               var kk = key(yy, mo, dd);
               var dow = new Date(yy, mo, dd).getDay();
-              var cell = document.createElement('button');
-              cell.type = 'button';
+              var evs = eventsOn(kk);
               var cls = 'dcal-day';
               if (dow === 0) cls += ' is-sun';
               if (dow === 6) cls += ' is-sat';
               if (kk === TODAY) cls += ' is-today';
-              if (kk === sel) cls += ' is-sel';
-              cell.className = cls;
-              cell.setAttribute('aria-pressed', kk === sel ? 'true' : 'false');
-              cell.setAttribute('aria-label', mo + 1 + '월 ' + dd + '일');
-              var num = document.createElement('span');
-              num.className = 'dcal-num';
-              num.textContent = dd;
-              cell.appendChild(num);
-              eventsOn(kk).forEach(function (ev) {
-                var pill = document.createElement('span');
-                pill.className = 'dcal-pill';
-                pill.textContent = ev.t;
-                cell.appendChild(pill);
-              });
-              cell.addEventListener('click', function () {
-                sel = kk;
-                renderAll();
-              });
+              if (evs.length) cls += ' has-ev';
+              if (evs.some(function (e) { return e.m; })) cls += ' has-main';
+              var cell = el('button', cls);
+              cell.type = 'button';
+              cell.disabled = !evs.length;
+              cell.setAttribute('aria-label', (mo + 1) + '월 ' + dd + '일' + (evs.length ? ' 법회 ' + evs.length + '건' : ''));
+              cell.appendChild(el('span', 'dcal-num', String(dd)));
+              if (evs.length) {
+                var mk = el('span', 'lotus is-s dcal-mark');
+                mk.setAttribute('aria-hidden', 'true');
+                cell.appendChild(mk);
+              }
+              evs.forEach(function (ev) { cell.appendChild(el('span', 'dcal-pill', ev.t)); });
+              cell.addEventListener('click', function () { openDay(kk); });
               grid.appendChild(cell);
             })(d);
           }
           root.appendChild(grid);
         }
 
-        function renderAll() { renderCal(); renderSide(); }
+        function renderAll() { if (view === 'day') renderDay(); else renderCal(); }
 
         renderAll();
         fetch('dharma.json', { cache: 'no-cache' })
           .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
           .then(function (j) {
-            EVENTS = (j.events || []).map(function (e) { return { d: e.date, t: e.title, b: e.body || [] }; });
+            EVENTS = (j.events || []).map(function (e) { return { d: e.date, t: e.title, b: e.body || [], m: !!e.important }; });
             EVENTS.sort(function (x, y) { return x.d < y.d ? -1 : (x.d > y.d ? 1 : 0); });
             pickInitial();
             renderAll();
           })
           .catch(function () {
-            side.textContent = '';
-            var p = document.createElement('p');
-            p.className = 'dside-none';
-            p.textContent = '법회 일정을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
-            side.appendChild(p);
+            root.textContent = '';
+            root.appendChild(el('p', 'ddet-none', '법회 일정을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'));
           });
       })();
       </script>

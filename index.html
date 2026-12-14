@@ -2448,6 +2448,8 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
   function stamp() {
+    // 누른 발원문·화면의 주소를 기억해 두었다가, 참회문에서 홈페이지로 돌아올 때 그 자리로 보냅니다
+    try { sessionStorage.setItem('kc-back', JSON.stringify({ h: location.hash || '#/', t: Date.now() })); } catch (e) {}
     var base = this.getAttribute('href').split('#')[0];
     this.setAttribute('href', base + '#from=' + (framed ? 'temple-window' : 'temple') + '.' + Date.now());
   }
@@ -2461,6 +2463,23 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
       links[i].insertAdjacentHTML('beforeend', '<span class="sr"> (새 창)</span>');
     }
   }
+})();
+</script>
+
+<!-- ===================== 참회문에서 돌아온 자리 =====================
+     백팔 참회문 등에서 '금천선원 홈페이지' 버튼으로 돌아오면, 누르기 전에 보던 화면으로 다시 보냅니다.
+     누른 뒤 30분이 지났거나 홈 화면에서 직접 연 경우에는 그대로 첫 화면을 보입니다. -->
+<script>
+(function () {
+  try {
+    var raw = sessionStorage.getItem('kc-back');
+    if (!raw) return;
+    var saved = JSON.parse(raw);
+    sessionStorage.removeItem('kc-back');
+    var fresh = Date.now() - saved.t < 30 * 60 * 1000;
+    var atHome = !location.hash || location.hash === '#' || location.hash === '#/';
+    if (fresh && atHome && saved.h && saved.h !== '#/') location.replace(location.pathname + location.search + saved.h);
+  } catch (e) {}
 })();
 </script>
 

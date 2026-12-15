@@ -207,6 +207,13 @@ h1[tabindex="-1"]:focus{outline:none}
 .slides::-webkit-scrollbar{display:none}
 .slides:focus-visible{outline:none;border-radius:inherit}
 .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+/* 사진이 넘어갈 때 앞 사진이 흐려지며 다음 사진이 떠오르는 페이드 (넘긴 거리에 따라 움직임. 지원하지 않는 브라우저에서는 그냥 밀려 넘어감) */
+@keyframes slideFade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .slide{animation:slideFade linear both;animation-timeline:view(inline)}
+  }
+}
 .slide-ring{display:none;position:absolute;inset:4px;border:2px solid #fff;border-radius:calc(13 * var(--u));outline:2px solid var(--gold-deep);pointer-events:none}
 .slides:focus-visible + .slide-ring{display:block}   /* 키보드로 사진 띠에 들어왔을 때의 테두리 */
 .slide-btn{
@@ -440,7 +447,7 @@ h1[tabindex="-1"]:focus{outline:none}
 .lb-x::before,.lb-x::after{content:"";position:absolute;left:8px;top:-2px;width:2px;height:22px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
 .lb-x::after{transform:rotate(-45deg)}
 /* 머리말은 스크롤해도 위에 남음 */
-header.wrap{position:sticky;top:0;z-index:50}
+header.wrap{position:-webkit-sticky;position:sticky;top:0;z-index:50}   /* 옛 아이폰 사파리는 -webkit- 표기만 알아듣습니다 */
 header.wrap::before{content:"";position:absolute;inset:0 -100vw;background:var(--paper);z-index:-1}
 html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직이지 않게 */
 @media (hover:hover){.lb-btn:hover{background:rgba(255,255,255,.28)}}

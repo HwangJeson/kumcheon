@@ -439,6 +439,9 @@ h1[tabindex="-1"]:focus{outline:none}
 .lb-x{position:relative;display:block;width:18px;height:18px}
 .lb-x::before,.lb-x::after{content:"";position:absolute;left:8px;top:-2px;width:2px;height:22px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
 .lb-x::after{transform:rotate(-45deg)}
+/* 머리말은 스크롤해도 위에 남음 */
+header.wrap{position:sticky;top:0;z-index:50}
+header.wrap::before{content:"";position:absolute;inset:0 -100vw;background:var(--paper);z-index:-1}
 html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직이지 않게 */
 @media (hover:hover){.lb-btn:hover{background:rgba(255,255,255,.28)}}
 @media (prefers-reduced-motion:reduce){.lightbox[open]{animation:none}.lb-btn{transition:none}}

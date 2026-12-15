@@ -629,7 +629,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
 .dcal-btn.today{font-size:max(15px,calc(var(--u)*17))}
 .dcal-btn:disabled{opacity:.35;cursor:default}
 .dcal-btn:focus-visible,.dcal-day:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
-.dcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:calc(var(--u)*14);border-top:1px solid var(--line)}
+.dcal-grid{--gx:0px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:calc(var(--u)*14);border-top:1px solid var(--line)}
 .dcal-wk{padding:calc(var(--u)*12) 0;text-align:center;font-size:max(14px,calc(var(--u)*16));font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--line)}
 .dcal-wk.is-sun,.dcal-day.is-sun .dcal-num{color:#b5473a}
 .dcal-wk.is-sat,.dcal-day.is-sat .dcal-num{color:#3d5a80}
@@ -653,7 +653,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
 .dside-none{color:var(--ink-3)}
 @media (max-width:760px){.dharma-cal{grid-template-columns:minmax(0,1fr)}}
 .dharma-cal{grid-template-columns:minmax(0,1fr)}
-.dcal-grid{gap:calc(var(--u)*6);margin-top:calc(var(--u)*12)}
+.dcal-grid{--gx:calc(var(--u)*6);gap:calc(var(--u)*6);margin-top:calc(var(--u)*12)}
 .dcal-wk{border-bottom:0}
 .dcal-blank{border:0}
 .dcal-day{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*5);border:1px solid var(--line);border-radius:calc(var(--u)*12);background:var(--paper);min-height:max(88px,calc(var(--u)*104));padding:calc(var(--u)*8) calc(var(--u)*6);transition:transform .2s ease,box-shadow .2s ease;cursor:default}
@@ -671,6 +671,10 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
 .dcal-num{align-self:flex-start}
 .dcal-day .dcal-pill{white-space:normal;font-size:max(12px,calc(var(--u)*13));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dcal-day.has-main .dcal-num{background:transparent}
+.dcal-day.span-l .dcal-pill{position:relative;z-index:1;width:calc(300% + var(--gx)*2);max-width:none}
+.dcal-day.span-l{border-right-color:transparent;border-top-right-radius:0;border-bottom-right-radius:0;margin-right:calc(var(--gx)*-1)}
+.dcal-day.span-m{border-left-color:transparent;border-right-color:transparent;border-radius:0;margin-left:calc(var(--gx)*-1);margin-right:calc(var(--gx)*-1)}
+.dcal-day.span-r{border-left-color:transparent;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:calc(var(--gx)*-1)}
 .ddet-top{display:flex;align-items:center;justify-content:flex-start}
 .ddet-back{padding:0 calc(var(--u)*14);font-size:max(16px,calc(var(--u)*17))}
 .ddet-dday{margin:calc(var(--u)*22) 0 0;font-size:max(15px,calc(var(--u)*17));font-weight:700;color:var(--gold-deep)}
@@ -685,6 +689,10 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
 .ddet-body{max-width:34em;margin:0 auto;text-align:left}
 .ddet-body p{margin:0 0 calc(var(--u)*14);font-size:max(17px,calc(var(--u)*20));line-height:1.9;color:var(--ink-2)}
 .ddet-card.is-main .ddet-body p{color:#fff}
+.ddet-way{max-width:34em;margin:calc(var(--u)*22) auto 0;padding:calc(var(--u)*18) calc(var(--u)*20);border:1px solid var(--line);border-radius:calc(var(--u)*12);background:var(--paper);text-align:left}
+.ddet-way-t{margin:0 0 calc(var(--u)*8);font-size:max(17px,calc(var(--u)*20));font-weight:800}
+.ddet-way p{margin:0 0 calc(var(--u)*6);font-size:max(15px,calc(var(--u)*17));line-height:1.6;color:var(--ink-2)}
+.ddet-way-link{display:inline-block;margin-top:calc(var(--u)*6);font-size:max(15px,calc(var(--u)*17));font-weight:700;color:var(--gold-deep)}
 .ddet-none{font-size:max(17px,calc(var(--u)*19));color:var(--ink-3)}
 </style>
 </head>
@@ -698,7 +706,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
       <span class="lotus brand-mark" aria-hidden="true"></span>
       <span>
         <span class="brand-name">부산 금정산 금천선원</span>
-        <span class="brand-hanja">金泉禪院<span class="brand-gloss">맑은 샘이 솟는 참선 도량</span></span>
+        <span class="brand-hanja">金泉禪院<span class="brand-gloss">청정한 감로수가 샘솟는 기도도량</span></span>
       </span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
@@ -917,6 +925,9 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
           <li><a class="t-row" href="#/prayers/gido"><span>기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
           <li><a class="t-row" href="#/prayers/jeongcho"><span>정초 자비도량참법 참회기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
           <li><a class="t-row" href="#/prayers/kwaiyu"><span>쾌유 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
+          <li><a class="t-row" href="#/prayers/seongdo"><span>성도재일 수행정진 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
+          <li><a class="t-row" href="#/prayers/dongan"><span>동안거 백일 관음기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
+          <li><a class="t-row" href="#/prayers/sagyeong"><span>사경 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
         </ul>
       </section>
       <section class="card group" aria-labelledby="group-memorial">
@@ -931,20 +942,6 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
           <li><a class="t-row" href="#/prayers/baekjung"><span>우란분절 백중맞이 광명기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
           <li><a class="t-row" href="#/prayers/jijang"><span>우란분절 백중 조상천도 지장기도 발원문 2026</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
           <li><a class="t-row" href="#/prayers/jabi"><span>우란분절 백중맞이 자비도량참법 독경기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
-        </ul>
-      </section>
-      <section class="card group" aria-labelledby="group-practice">
-        <div class="group-head">
-          <span class="icon i-leaf" aria-hidden="true"></span>
-          <div>
-            <h2 id="group-practice">수행을 위한 발원문</h2>
-            <p>정진과 깨달음</p>
-          </div>
-        </div>
-        <ul class="titles">
-          <li><a class="t-row" href="#/prayers/seongdo"><span>성도재일 수행정진 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
-          <li><a class="t-row" href="#/prayers/dongan"><span>동안거 백일 관음기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
-          <li><a class="t-row" href="#/prayers/sagyeong"><span>사경 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
         </ul>
       </section>
       <!-- ▼ 백팔 참회문 (따로 올려 둔 페이지가 같은 창에서 열리고, 그 화면의 '금천선원 홈페이지' 버튼으로 돌아옵니다) -->
@@ -1002,6 +999,9 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
         <li><a class="t-row" href="#/prayers/gido"><span>기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
         <li><a class="t-row" href="#/prayers/jeongcho"><span>정초 자비도량참법 참회기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
         <li><a class="t-row" href="#/prayers/kwaiyu"><span>쾌유 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
+        <li><a class="t-row" href="#/prayers/seongdo"><span>성도재일 수행정진 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
+        <li><a class="t-row" href="#/prayers/dongan"><span>동안거 백일 관음기도 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
+        <li><a class="t-row" href="#/prayers/sagyeong"><span>사경 발원문</span><span class="icon i-chevron" aria-hidden="true"></span></a></li>
       </ul>
     </div>
   </section>
@@ -1361,6 +1361,172 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
       </article>
       <nav class="pager" aria-label="다른 발원문">
         <a class="prev" href="#/prayers/jeongcho"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>정초 자비도량참법 참회기도 발원문</strong></span></a>
+        <a class="next" href="#/prayers/seongdo"><span><small>다음 발원문</small><strong>성도재일 수행정진 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== 성도재일 수행정진 발원문 ===================== -->
+  <section class="view" data-route="/prayers/seongdo" data-title="성도재일 수행정진 발원문" data-nav="prayers" data-prayer="seongdo" hidden>
+    <div class="page">
+      <a class="back" href="#/prayers"><span class="icon i-chevron" aria-hidden="true"></span>발원문 목록</a>
+      <div class="page-head">
+        <span class="dash" aria-hidden="true"></span>
+        <h1 tabindex="-1" data-src>성도재일 수행정진 발원문</h1>
+        <p>일상기도 발원문</p>
+      </div>
+      <article class="card prayer">
+        <div class="prayer-text" data-src>
+        <p>
+          <span class="l v solo">자비하신 서가모니 부처님!</span>
+          <span class="l">부처님께서는 이미 성불하시어 중생을 구제하시는 성자이시며 자비와 지혜 광명이십니다.</span>
+        </p>
+        <p>
+          <span class="l">깨달음을 이루고 부처님이 되신 성도절을 맞이하여</span>
+          <span class="l">저희 불자들도 속히 성불하여 중생구제의 선지식이 되고자</span>
+          <span class="l">경전 독송하며 수행 정진합니다.</span>
+        </p>
+        <p>
+          <span class="l">땀과 눈물은 둘 다 짜지만 각기 다른 결과를 만들어</span>
+          <span class="l">눈물은 동정을, 땀은 변화를 가져온다고 했습니다.</span>
+        </p>
+        <p>
+          <span class="l v solo">자비하신 부처님!</span>
+          <span class="l">오늘 수행 정진하는 노력의 땀방울이</span>
+          <span class="l">무지는 지혜 광명으로, 욕심은 베푸는 보시로,</span>
+          <span class="l">분노는 기쁜 미소 짓는 보리심으로 변하여</span>
+          <span class="l">보살행을 쌓아서 속히 해탈 성불하기를 발원합니다.</span>
+        </p>
+        <p>
+          <span class="l v solo">자비하신 부처님!</span>
+          <span class="l">성도절에 올린 불공과 촛불 공양과 독경 수행 정진의 가피로</span>
+          <span class="l">인류의 재난과 질병이 속히 소멸하고</span>
+          <span class="l">모든 생명들이 건강하고 행복하기를 발원합니다.</span>
+        </p>
+        <p>
+          <span class="l">오늘 발원한 수행 공덕과 삼세 선근 공덕을</span>
+          <span class="l">모든 생명들의 행복과 성불에 회향합니다.</span>
+        </p>
+        <p class="chant">
+          <span class="l">나무 서가모니불 나무 서가모니불</span>
+          <span class="l">나무 시아본사 서가모니불</span>
+        </p>
+        </div>
+      </article>
+      <nav class="pager" aria-label="다른 발원문">
+        <a class="prev" href="#/prayers/kwaiyu"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>쾌유 발원문</strong></span></a>
+        <a class="next" href="#/prayers/dongan"><span><small>다음 발원문</small><strong>동안거 백일 관음기도 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== 동안거 백일 관음기도 발원문 ===================== -->
+  <section class="view" data-route="/prayers/dongan" data-title="동안거 백일 관음기도 발원문" data-nav="prayers" data-prayer="dongan" hidden>
+    <div class="page">
+      <a class="back" href="#/prayers"><span class="icon i-chevron" aria-hidden="true"></span>발원문 목록</a>
+      <div class="page-head">
+        <span class="dash" aria-hidden="true"></span>
+        <h1 tabindex="-1" data-src>동안거 백일 관음기도 발원문</h1>
+        <p>일상기도 발원문</p>
+      </div>
+      <article class="card prayer">
+        <div class="prayer-text" data-src>
+        <p>
+          <span class="l">시방삼세 상주하시는 부처님과 보살님,</span>
+          <span class="l">화엄성중님들께 합장 공경하오며 예배 찬탄드립니다.</span>
+          <span class="l v">대자대비하신 관세음보살님!!</span>
+        </p>
+        <p>
+          <span class="l">부처님 제자 <span class="nb"><span class="blank">(<i></i>)</span>는</span></span>
+          <span class="l">겨울 동안거 동안 지극정성으로 관세음보살 염불하고</span>
+          <span class="l">몸과 말과 마음으로 지은 모든 악업을 참회하며</span>
+          <span class="l">청정한 마음으로 발원합니다.</span>
+        </p>
+        <p>
+          <span class="l">중생들의 고통 구제하고 안락을 위해</span>
+          <span class="l v">부르는 대로 응답하시는 천수천안 관세음보살님!!</span>
+        </p>
+        <p>
+          <span class="l">"온 인류에게 자비광명 비추시어 질병 재난이</span>
+          <span class="l">속히 소멸하고 모든 생명들이 안전하게</span>
+          <span class="l">살아가도록 보호하여 주소서" (3번)</span>
+        </p>
+        <p>
+          <span class="l v">자비하신 관세음보살님!</span>
+          <span class="l">오늘도 자비심 기도로 가족들을</span>
+          <span class="l">부처님처럼 돌보며 살겠습니다.</span>
+        </p>
+        <p>
+          <span class="l v">관세음보살님!</span>
+          <span class="l">세상 이웃들을 배려와 사랑으로 평안하게 보살피겠습니다.</span>
+          <span class="l v">관세음보살님!</span>
+        </p>
+        <p>
+          <span class="l">저의 자비심 기도 발원과</span>
+          <span class="l">자비 실천이 멈추지 않도록 지켜주소서.</span>
+        </p>
+        <p>
+          <span class="l">오늘 관음기도 공덕과 삼세공덕을</span>
+          <span class="l">모든 생명들의 행복과 성불에 회향합니다.</span>
+        </p>
+        <p class="chant">
+          <span class="l">나무 관세음보살 마하살</span>
+        </p>
+        </div>
+      </article>
+      <nav class="pager" aria-label="다른 발원문">
+        <a class="prev" href="#/prayers/seongdo"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>성도재일 수행정진 발원문</strong></span></a>
+        <a class="next" href="#/prayers/sagyeong"><span><small>다음 발원문</small><strong>사경 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== 사경 발원문 ===================== -->
+  <section class="view" data-route="/prayers/sagyeong" data-title="사경 발원문" data-nav="prayers" data-prayer="sagyeong" hidden>
+    <div class="page">
+      <a class="back" href="#/prayers"><span class="icon i-chevron" aria-hidden="true"></span>발원문 목록</a>
+      <div class="page-head">
+        <span class="dash" aria-hidden="true"></span>
+        <h1 tabindex="-1" data-src>사경 발원문</h1>
+        <p>일상기도 발원문</p>
+      </div>
+      <article class="card prayer">
+        <div class="prayer-text" data-src>
+        <p>
+          <span class="l">가장 높고 깊고 깊은 미묘하신 부처님 법 백천만겁 지나도록 인연 맺기 어려워라</span>
+          <span class="l">내가 이제 불법진리 보고 듣고 옮겨 쓰니 부처님의 진실한 뜻 깨우치기 원합니다.</span>
+        </p>
+        <p>
+          <span class="l">시방세계의 모든 부처님과 보살님께 발원합니다.</span>
+          <span class="l">오늘 저는 거룩하신 부처님의 가르침을 지극한 마음으로</span>
+          <span class="l">사경하오니 이 사경 공덕으로 마음이 맑아지고 밝아져서</span>
+        </p>
+        <p>
+          <span class="l">부처님의 대지혜를 성취하고 다겁생래에 지은</span>
+          <span class="l">탐내고, 성내고, 어리석은 악업은 몸과 입과 뜻에 따라</span>
+          <span class="l">무명으로 지었기에</span>
+          <span class="l">부처님께 진심으로 참회하옵니다.</span>
+        </p>
+        <p>
+          <span class="l">부처님과 보살님의 위신력으로 삼업이 맑고 청정해져서</span>
+          <span class="l">하는 일마다 원만히 성취되고</span>
+          <span class="l">선망부모님과 인연있는 영가님은 이 사경 공덕으로</span>
+          <span class="l">왕생극락하옵소서.</span>
+        </p>
+        <p>
+          <span class="l">사경공덕 수승하여 복과 지혜 자라나니</span>
+          <span class="l">몸과 마음 굳게 가져 보리심을 발합니다.</span>
+          <span class="l">저와 함께 모든 이웃 보현행원 함께 닦아</span>
+          <span class="l">세세생생 보살의 길 나아가기 원합니다.</span>
+        </p>
+        <p class="chant">
+          <span class="l">나무석가모니불 나무석가모니불 나무시아본사 석가모니불</span>
+        </p>
+        <p class="sign">금정<span class="wide">산금천선원</span></p>
+        </div>
+      </article>
+      <nav class="pager" aria-label="다른 발원문">
+        <a class="prev" href="#/prayers/dongan"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>동안거 백일 관음기도 발원문</strong></span></a>
         <a class="next" href="#/prayers/baekjung"><span><small>다음 발원문</small><strong>우란분절 백중맞이 광명기도 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
       </nav>
     </div>
@@ -1421,7 +1587,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
         </div>
       </article>
       <nav class="pager" aria-label="다른 발원문">
-        <a class="prev" href="#/prayers/kwaiyu"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>쾌유 발원문</strong></span></a>
+        <a class="prev" href="#/prayers/sagyeong"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>사경 발원문</strong></span></a>
         <a class="next" href="#/prayers/jijang"><span><small>다음 발원문</small><strong>우란분절 백중 조상천도 지장기도 발원문 2026</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
       </nav>
     </div>
@@ -1557,172 +1723,6 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
       </article>
       <nav class="pager" aria-label="다른 발원문">
         <a class="prev" href="#/prayers/jijang"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>우란분절 백중 조상천도 지장기도 발원문 2026</strong></span></a>
-        <a class="next" href="#/prayers/seongdo"><span><small>다음 발원문</small><strong>성도재일 수행정진 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- ===================== 성도재일 수행정진 발원문 ===================== -->
-  <section class="view" data-route="/prayers/seongdo" data-title="성도재일 수행정진 발원문" data-nav="prayers" data-prayer="seongdo" hidden>
-    <div class="page">
-      <a class="back" href="#/prayers"><span class="icon i-chevron" aria-hidden="true"></span>발원문 목록</a>
-      <div class="page-head">
-        <span class="dash" aria-hidden="true"></span>
-        <h1 tabindex="-1" data-src>성도재일 수행정진 발원문</h1>
-        <p>수행을 위한 발원문</p>
-      </div>
-      <article class="card prayer">
-        <div class="prayer-text" data-src>
-        <p>
-          <span class="l v solo">자비하신 서가모니 부처님!</span>
-          <span class="l">부처님께서는 이미 성불하시어 중생을 구제하시는 성자이시며 자비와 지혜 광명이십니다.</span>
-        </p>
-        <p>
-          <span class="l">깨달음을 이루고 부처님이 되신 성도절을 맞이하여</span>
-          <span class="l">저희 불자들도 속히 성불하여 중생구제의 선지식이 되고자</span>
-          <span class="l">경전 독송하며 수행 정진합니다.</span>
-        </p>
-        <p>
-          <span class="l">땀과 눈물은 둘 다 짜지만 각기 다른 결과를 만들어</span>
-          <span class="l">눈물은 동정을, 땀은 변화를 가져온다고 했습니다.</span>
-        </p>
-        <p>
-          <span class="l v solo">자비하신 부처님!</span>
-          <span class="l">오늘 수행 정진하는 노력의 땀방울이</span>
-          <span class="l">무지는 지혜 광명으로, 욕심은 베푸는 보시로,</span>
-          <span class="l">분노는 기쁜 미소 짓는 보리심으로 변하여</span>
-          <span class="l">보살행을 쌓아서 속히 해탈 성불하기를 발원합니다.</span>
-        </p>
-        <p>
-          <span class="l v solo">자비하신 부처님!</span>
-          <span class="l">성도절에 올린 불공과 촛불 공양과 독경 수행 정진의 가피로</span>
-          <span class="l">인류의 재난과 질병이 속히 소멸하고</span>
-          <span class="l">모든 생명들이 건강하고 행복하기를 발원합니다.</span>
-        </p>
-        <p>
-          <span class="l">오늘 발원한 수행 공덕과 삼세 선근 공덕을</span>
-          <span class="l">모든 생명들의 행복과 성불에 회향합니다.</span>
-        </p>
-        <p class="chant">
-          <span class="l">나무 서가모니불 나무 서가모니불</span>
-          <span class="l">나무 시아본사 서가모니불</span>
-        </p>
-        </div>
-      </article>
-      <nav class="pager" aria-label="다른 발원문">
-        <a class="prev" href="#/prayers/jabi"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>우란분절 백중맞이 자비도량참법 독경기도 발원문</strong></span></a>
-        <a class="next" href="#/prayers/dongan"><span><small>다음 발원문</small><strong>동안거 백일 관음기도 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- ===================== 동안거 백일 관음기도 발원문 ===================== -->
-  <section class="view" data-route="/prayers/dongan" data-title="동안거 백일 관음기도 발원문" data-nav="prayers" data-prayer="dongan" hidden>
-    <div class="page">
-      <a class="back" href="#/prayers"><span class="icon i-chevron" aria-hidden="true"></span>발원문 목록</a>
-      <div class="page-head">
-        <span class="dash" aria-hidden="true"></span>
-        <h1 tabindex="-1" data-src>동안거 백일 관음기도 발원문</h1>
-        <p>수행을 위한 발원문</p>
-      </div>
-      <article class="card prayer">
-        <div class="prayer-text" data-src>
-        <p>
-          <span class="l">시방삼세 상주하시는 부처님과 보살님,</span>
-          <span class="l">화엄성중님들께 합장 공경하오며 예배 찬탄드립니다.</span>
-          <span class="l v">대자대비하신 관세음보살님!!</span>
-        </p>
-        <p>
-          <span class="l">부처님 제자 <span class="nb"><span class="blank">(<i></i>)</span>는</span></span>
-          <span class="l">겨울 동안거 동안 지극정성으로 관세음보살 염불하고</span>
-          <span class="l">몸과 말과 마음으로 지은 모든 악업을 참회하며</span>
-          <span class="l">청정한 마음으로 발원합니다.</span>
-        </p>
-        <p>
-          <span class="l">중생들의 고통 구제하고 안락을 위해</span>
-          <span class="l v">부르는 대로 응답하시는 천수천안 관세음보살님!!</span>
-        </p>
-        <p>
-          <span class="l">"온 인류에게 자비광명 비추시어 질병 재난이</span>
-          <span class="l">속히 소멸하고 모든 생명들이 안전하게</span>
-          <span class="l">살아가도록 보호하여 주소서" (3번)</span>
-        </p>
-        <p>
-          <span class="l v">자비하신 관세음보살님!</span>
-          <span class="l">오늘도 자비심 기도로 가족들을</span>
-          <span class="l">부처님처럼 돌보며 살겠습니다.</span>
-        </p>
-        <p>
-          <span class="l v">관세음보살님!</span>
-          <span class="l">세상 이웃들을 배려와 사랑으로 평안하게 보살피겠습니다.</span>
-          <span class="l v">관세음보살님!</span>
-        </p>
-        <p>
-          <span class="l">저의 자비심 기도 발원과</span>
-          <span class="l">자비 실천이 멈추지 않도록 지켜주소서.</span>
-        </p>
-        <p>
-          <span class="l">오늘 관음기도 공덕과 삼세공덕을</span>
-          <span class="l">모든 생명들의 행복과 성불에 회향합니다.</span>
-        </p>
-        <p class="chant">
-          <span class="l">나무 관세음보살 마하살</span>
-        </p>
-        </div>
-      </article>
-      <nav class="pager" aria-label="다른 발원문">
-        <a class="prev" href="#/prayers/seongdo"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>성도재일 수행정진 발원문</strong></span></a>
-        <a class="next" href="#/prayers/sagyeong"><span><small>다음 발원문</small><strong>사경 발원문</strong></span><span class="icon i-chevron" aria-hidden="true"></span></a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- ===================== 사경 발원문 ===================== -->
-  <section class="view" data-route="/prayers/sagyeong" data-title="사경 발원문" data-nav="prayers" data-prayer="sagyeong" hidden>
-    <div class="page">
-      <a class="back" href="#/prayers"><span class="icon i-chevron" aria-hidden="true"></span>발원문 목록</a>
-      <div class="page-head">
-        <span class="dash" aria-hidden="true"></span>
-        <h1 tabindex="-1" data-src>사경 발원문</h1>
-        <p>수행을 위한 발원문</p>
-      </div>
-      <article class="card prayer">
-        <div class="prayer-text" data-src>
-        <p>
-          <span class="l">가장 높고 깊고 깊은 미묘하신 부처님 법 백천만겁 지나도록 인연 맺기 어려워라</span>
-          <span class="l">내가 이제 불법진리 보고 듣고 옮겨 쓰니 부처님의 진실한 뜻 깨우치기 원합니다.</span>
-        </p>
-        <p>
-          <span class="l">시방세계의 모든 부처님과 보살님께 발원합니다.</span>
-          <span class="l">오늘 저는 거룩하신 부처님의 가르침을 지극한 마음으로</span>
-          <span class="l">사경하오니 이 사경 공덕으로 마음이 맑아지고 밝아져서</span>
-        </p>
-        <p>
-          <span class="l">부처님의 대지혜를 성취하고 다겁생래에 지은</span>
-          <span class="l">탐내고, 성내고, 어리석은 악업은 몸과 입과 뜻에 따라</span>
-          <span class="l">무명으로 지었기에</span>
-          <span class="l">부처님께 진심으로 참회하옵니다.</span>
-        </p>
-        <p>
-          <span class="l">부처님과 보살님의 위신력으로 삼업이 맑고 청정해져서</span>
-          <span class="l">하는 일마다 원만히 성취되고</span>
-          <span class="l">선망부모님과 인연있는 영가님은 이 사경 공덕으로</span>
-          <span class="l">왕생극락하옵소서.</span>
-        </p>
-        <p>
-          <span class="l">사경공덕 수승하여 복과 지혜 자라나니</span>
-          <span class="l">몸과 마음 굳게 가져 보리심을 발합니다.</span>
-          <span class="l">저와 함께 모든 이웃 보현행원 함께 닦아</span>
-          <span class="l">세세생생 보살의 길 나아가기 원합니다.</span>
-        </p>
-        <p class="chant">
-          <span class="l">나무석가모니불 나무석가모니불 나무시아본사 석가모니불</span>
-        </p>
-        <p class="sign">금정<span class="wide">산금천선원</span></p>
-        </div>
-      </article>
-      <nav class="pager" aria-label="다른 발원문">
-        <a class="prev" href="#/prayers/dongan"><span class="icon i-chevron" aria-hidden="true"></span><span><small>이전 발원문</small><strong>동안거 백일 관음기도 발원문</strong></span></a>
       </nav>
     </div>
   </section>
@@ -1755,7 +1755,17 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
         var sel = TODAY;
         var root = document.getElementById('cal');
 
-        function eventsOn(k) { return EVENTS.filter(function (e) { return e.d === k; }); }
+        function eventsOn(k) { return EVENTS.filter(function (e) { return e.d <= k && k <= e.to; }); }
+        function spanClass(evs, k) {
+          var c = '';
+          evs.forEach(function (e) {
+            if (e.to === e.d) return;
+            if (e.d === k) c = ' span-l';
+            else if (k === e.to) c = ' span-r';
+            else c = ' span-m';
+          });
+          return c;
+        }
         function parts(k) { var p = k.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
         function labelOf(k) {
           var p = parts(k);
@@ -1810,6 +1820,14 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
             card.appendChild(body);
             root.appendChild(card);
           });
+          var way = el('div', 'ddet-way');
+          way.appendChild(el('h3', 'ddet-way-t', '오시는 길'));
+          way.appendChild(el('p', '', '부산 금정구 금샘로 271'));
+          way.appendChild(el('p', '', '도시철도 1호선 구서역 1번 출구에서 817m · 전화 051-516-6001'));
+          var wl = el('a', 'ddet-way-link', '오시는 길 자세히 보기');
+          wl.href = '#/directions';
+          way.appendChild(wl);
+          root.appendChild(way);
           root.focus && back.focus({ preventScroll: true });
         }
 
@@ -1860,17 +1878,19 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
               if (kk === TODAY) cls += ' is-today';
               if (evs.length) cls += ' has-ev';
               if (evs.some(function (e) { return e.m; })) cls += ' has-main';
+              var starts = evs.filter(function (e) { return e.d === kk; });
+              cls += spanClass(evs, kk);
               var cell = el('button', cls);
               cell.type = 'button';
               cell.disabled = !evs.length;
               cell.setAttribute('aria-label', (mo + 1) + '월 ' + dd + '일' + (evs.length ? ' 법회 ' + evs.length + '건' : ''));
               cell.appendChild(el('span', 'dcal-num', String(dd)));
-              if (evs.length) {
+              if (starts.length) {
                 var mk = el('span', 'lotus is-s dcal-mark');
                 mk.setAttribute('aria-hidden', 'true');
                 cell.appendChild(mk);
               }
-              evs.forEach(function (ev) { cell.appendChild(el('span', 'dcal-pill', ev.t)); });
+              starts.forEach(function (ev) { cell.appendChild(el('span', 'dcal-pill', ev.t)); });
               cell.addEventListener('click', function () { openDay(kk); });
               grid.appendChild(cell);
             })(d);
@@ -1884,7 +1904,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
         fetch('dharma.json', { cache: 'no-cache' })
           .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
           .then(function (j) {
-            EVENTS = (j.events || []).map(function (e) { return { d: e.date, t: e.title, b: e.body || [], m: !!e.important }; });
+            EVENTS = (j.events || []).map(function (e) { return { d: e.date, to: e.through || e.date, t: e.title, b: e.body || [], m: !!e.important }; });
             EVENTS.sort(function (x, y) { return x.d < y.d ? -1 : (x.d > y.d ? 1 : 0); });
             pickInitial();
             renderAll();
@@ -2471,15 +2491,22 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
      누른 뒤 30분이 지났거나 홈 화면에서 직접 연 경우에는 그대로 첫 화면을 보입니다. -->
 <script>
 (function () {
-  try {
-    var raw = sessionStorage.getItem('kc-back');
-    if (!raw) return;
-    var saved = JSON.parse(raw);
-    sessionStorage.removeItem('kc-back');
-    var fresh = Date.now() - saved.t < 30 * 60 * 1000;
-    var atHome = !location.hash || location.hash === '#' || location.hash === '#/';
-    if (fresh && atHome && saved.h && saved.h !== '#/') location.replace(location.pathname + location.search + saved.h);
-  } catch (e) {}
+  // 누른 자리를 기록해 둔 뒤, 돌아왔을 때 (새로 열든, 뒤로 가기로 돌아오든) 그 자리로 보냅니다.
+  function back() {
+    try {
+      var raw = sessionStorage.getItem('kc-back');
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      sessionStorage.removeItem('kc-back');
+      if (Date.now() - saved.t > 30 * 60 * 1000) return;
+      var here = location.hash || '#/';
+      if (saved.h && here !== saved.h) {
+        location.replace(location.pathname + location.search + saved.h);
+      }
+    } catch (e) {}
+  }
+  back();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) back(); });
 })();
 </script>
 

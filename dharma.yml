@@ -1,0 +1,36 @@
+name: 법회 달력 만들기
+
+on:
+  push:
+    paths:
+      - 'dharma/**'
+      - 'tools/make_dharma.py'
+      - 'tools/hwp_reader.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 한글 파일 읽기 준비
+        run: pip install olefile
+      - name: dharma.json 반영하기
+        run: python3 tools/make_dharma.py
+      - name: 바뀐 내용 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dharma.json
+          if git diff --cached --quiet; then
+            echo "바뀐 법회 내용이 없습니다."
+          else
+            git commit -m "법회 달력 갱신"
+            git push
+          fi

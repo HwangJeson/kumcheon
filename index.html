@@ -607,6 +607,16 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
   .yt-url:hover,.back:hover{text-decoration:underline;text-underline-offset:3px}
 }
 .dharma-note{margin-top:calc(var(--u)*14);line-height:1.8}
+/* 백팔 참회문 화면 */
+.chamhoe-frame{display:block;width:100%;height:calc(100dvh - 240px);min-height:640px;margin-top:calc(var(--u)*14);border:1px solid #d9c596;border-radius:calc(var(--u)*14);background:var(--paper)}
+@media (max-width:600px){.chamhoe-frame{height:calc(100dvh - 200px);min-height:560px}}
+/* 공지사항 목록 */
+.notice-list{margin-top:calc(var(--u)*16);display:grid;gap:calc(var(--u)*12)}
+.notice-item{padding:calc(var(--u)*18) calc(var(--u)*20);border:1px solid #d9c596;border-radius:calc(var(--u)*12);background:linear-gradient(170deg,#fffdf6 0%,#f5e9cb 100%)}
+.notice-item h2{font-size:max(18px,calc(var(--u)*22));line-height:1.35;font-weight:800;margin:0 0 calc(var(--u)*6);color:var(--ink)}
+.notice-date{font-size:max(13px,calc(var(--u)*15));font-weight:700;color:var(--gold-deep);margin:0 0 calc(var(--u)*10)}
+.notice-line{font-size:max(15px,calc(var(--u)*17));line-height:1.75;font-weight:600;color:var(--ink-2);margin:0 0 calc(var(--u)*6)}
+.notice-none{font-size:max(15px,calc(var(--u)*17));color:var(--ink-3);margin:calc(var(--u)*16) 0}
 .dharma-note h2{font-size:calc(var(--u)*22);margin:0 0 calc(var(--u)*10);color:var(--ink)}
 .dharma-note p{margin:0 0 calc(var(--u)*10);color:var(--ink-2)}
 .dharma-note dl{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*6) calc(var(--u)*16);margin:calc(var(--u)*12) 0;padding:calc(var(--u)*12) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -678,6 +688,15 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
 .dcal-mark{position:absolute;top:calc(var(--u)*8);right:calc(var(--u)*8);width:max(16px,calc(var(--u)*20))}
 .dcal-day.has-main .dcal-mark{filter:brightness(0) invert(1)}
 .dcal-pill{display:block;padding:calc(var(--u)*4) calc(var(--u)*6);text-align:left}
+/* 중요 법회도 같은 크림색으로 맞추고, 일정 글씨는 굵고 진하게 (2026-12-16) */
+.dcal-day.has-main{border-color:#d9c596;background:linear-gradient(170deg,#fffdf6 0%,#f5e9cb 100%);box-shadow:none}
+.dcal-day.has-main .dcal-num,.dcal-day.has-main.is-sun .dcal-num,.dcal-day.has-main.is-sat .dcal-num{color:var(--ink)}
+.dcal-day.has-main.is-sun .dcal-num{color:#b03a2e}
+.dcal-day.has-main.is-sat .dcal-num{color:#3d5a80}
+.dcal-day.has-main.is-today .dcal-num{background:var(--gold);color:#fff}
+.dcal-day.has-main .dcal-pill{background:#efe5cc;border-color:#d8c394;color:#3b2e12}
+.dcal-day.has-main .dcal-mark{filter:none}
+.dcal-pill-t{font-weight:800 !important;font-size:max(14px,calc(var(--u)*15.5)) !important;color:#2e2410}
 .dcal-num{align-self:flex-start}
 .dcal-day .dcal-pill{white-space:normal;font-size:max(12px,calc(var(--u)*13));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dcal-day.has-main .dcal-num{background:transparent}
@@ -820,7 +839,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
           오시는 길
           <span class="icon i-chevron" aria-hidden="true"></span>
         </a>
-        <a href="https://hwangjeson.github.io/chamhoe/#from=temple" data-app referrerpolicy="no-referrer-when-downgrade">
+        <a href="#/chamhoe">
           <span class="quick-ico"><span class="icon i-beads" aria-hidden="true"></span></span>
           백팔 참회문
           <span class="icon i-chevron" aria-hidden="true"></span>
@@ -1951,6 +1970,76 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
     </div>
   </section>
 
+  <!-- ===================== 백팔 참회문 (홈페이지 안에서 보여 줌) ===================== -->
+  <section class="view" data-route="/chamhoe" data-title="백팔 참회문" hidden>
+    <div class="page">
+      <a class="back" href="#/"><span class="icon i-chevron" aria-hidden="true"></span>홈으로</a>
+      <div class="page-head">
+        <span class="dash" aria-hidden="true"></span>
+        <h1 tabindex="-1">백팔 참회문</h1>
+        <p>마음을 맑게 하는 108 참회</p>
+      </div>
+      <iframe class="chamhoe-frame" src="https://hwangjeson.github.io/chamhoe/#from=temple" title="백팔 참회문" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- ===================== 공지사항 (notices.json 에서 읽음) ===================== -->
+  <section class="view" data-route="/notices" data-title="공지사항" hidden>
+    <div class="page">
+      <a class="back" href="#/"><span class="icon i-chevron" aria-hidden="true"></span>홈으로</a>
+      <div class="page-head">
+        <span class="dash" aria-hidden="true"></span>
+        <h1 tabindex="-1">공지사항</h1>
+        <p>최근 소식과 접수 안내</p>
+      </div>
+      <div class="notice-list" id="notice-list" aria-live="polite"></div>
+      <script>
+      (function () {
+        var list = document.getElementById('notice-list');
+        function item(n) {
+          var art = document.createElement('article');
+          art.className = 'notice-item';
+          var h = document.createElement('h2');
+          h.textContent = n.title;
+          var d = document.createElement('p');
+          d.className = 'notice-date';
+          d.textContent = n.date || '';
+          art.appendChild(h);
+          art.appendChild(d);
+          (n.body || []).forEach(function (line) {
+            var p = document.createElement('p');
+            p.className = 'notice-line';
+            p.textContent = line;
+            art.appendChild(p);
+          });
+          return art;
+        }
+        fetch('notices.json', { cache: 'no-cache' })
+          .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+          .then(function (j) {
+            var items = (j.notices || []);
+            list.textContent = '';
+            if (!items.length) {
+              var none = document.createElement('p');
+              none.className = 'notice-none';
+              none.textContent = '등록된 공지가 없습니다.';
+              list.appendChild(none);
+              return;
+            }
+            items.forEach(function (n) { list.appendChild(item(n)); });
+          })
+          .catch(function () {
+            list.textContent = '';
+            var err = document.createElement('p');
+            err.className = 'notice-none';
+            err.textContent = '공지를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+            list.appendChild(err);
+          });
+      })();
+      </script>
+    </div>
+  </section>
+
   <!-- ===================== 오시는 길 ===================== -->
   <section class="view" data-route="/directions" data-title="오시는 길" data-nav="directions" hidden>
     <div class="page">
@@ -2146,6 +2235,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
   <div class="foot">
     <p class="foot-brand"><span class="lotus is-s" aria-hidden="true"></span>부산 금정산 금천선원<span class="hanja">金泉禪院</span></p>
     <p class="foot-contact">부산 금정구 금샘로 271<a href="tel:+82-51-516-6001">051-516-6001</a></p>
+    <p class="foot-contact"><a href="#/notices">공지사항</a></p>
   </div>
 </footer>
 

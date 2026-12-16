@@ -112,6 +112,15 @@ h1[tabindex="-1"]:focus{outline:none}
 .nav-sep{display:none}
 @media (max-width:339.98px){.nav-yt .icon{display:none}}
 .nav-yt .icon{width:calc(26 * var(--u));margin-right:calc(9 * var(--u));color:var(--gold)}
+/* 머리말 가운데의 공지사항 (가로 머리말일 때만 보임) */
+.notice-top{display:none}
+@media (min-width:800px){
+  .notice-top{display:inline-flex;align-items:center;align-self:stretch;font-size:clamp(13px, 4.1vw, max(14px, calc(18.5 * var(--u))));font-weight:800;color:#7a1414;white-space:nowrap}
+  .notice-top:hover,.notice-top:focus-visible{text-decoration:underline;text-underline-offset:.25em}
+}
+@media (min-width:1000px){
+  .notice-top{min-height:0;padding-bottom:calc(10 * var(--u))}
+}
 @media (min-width:800px){   /* 이름 아래 뜻풀이 줄이 길어져, 한 줄 머리말은 800px부터 */
   .bar{flex-direction:row;align-items:center;justify-content:space-between;min-height:calc(74 * var(--u));padding-top:0}
   .brand{align-self:center;min-height:0}
@@ -738,6 +747,7 @@ html.is-zoomed{overflow:hidden}   /* 크게 보는 동안 뒤 화면이 움직�
         <span class="brand-hanja">金泉禪院<span class="brand-gloss">청정한 감로수가 샘솟는 기도도량</span></span>
       </span>
     </a>
+    <a class="notice-top" href="#/notices">공지사항</a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="#/about" data-nav="about">선원 소개</a>
       <a href="#/prayers" data-nav="prayers">발원문</a>
